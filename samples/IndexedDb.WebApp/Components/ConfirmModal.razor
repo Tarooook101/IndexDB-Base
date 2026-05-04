@@ -1,0 +1,52 @@
+@if (_isOpen)
+{
+    <div class="modal-overlay" @onclick="OnCancel">
+        <div class="modal-panel" @onclick:stopPropagation="true">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Delete</h2>
+                <button class="modal-close" @onclick="OnCancel">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirm-body">
+                    <div class="confirm-icon">🗑️</div>
+                    <p class="confirm-text">
+                        Are you sure you want to delete <strong>@_itemName</strong>?
+                        This action cannot be undone.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" @onclick="OnCancel">Cancel</button>
+                <button class="btn btn-danger" @onclick="OnConfirm">Delete</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public EventCallback<int?> OnConfirmed { get; set; }
+
+    private bool _isOpen;
+    private int? _itemId;
+    private string _itemName = "";
+
+    public void Show(int? id, string name)
+    {
+        _itemId = id;
+        _itemName = name;
+        _isOpen = true;
+        StateHasChanged();
+    }
+
+    private async Task OnConfirm()
+    {
+        _isOpen = false;
+        await OnConfirmed.InvokeAsync(_itemId);
+    }
+
+    private void OnCancel()
+    {
+        _isOpen = false;
+        StateHasChanged();
+    }
+}

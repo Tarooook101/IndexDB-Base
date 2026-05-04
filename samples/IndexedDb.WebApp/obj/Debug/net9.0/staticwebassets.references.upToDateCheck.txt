@@ -1,0 +1,1 @@
+G:\Client-Cache-Project-Small\IndexDB\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json

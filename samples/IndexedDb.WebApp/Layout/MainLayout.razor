@@ -1,0 +1,20 @@
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="topbar-logo">IX</div>
+            <div>
+                <div class="topbar-title">IndexedDB Explorer</div>
+                <div class="topbar-subtitle">Product Inventory Manager</div>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span style="font-size: 0.78rem; color: var(--text-muted); padding: 0.5rem;">Powered by IndexedDb.Blazor</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        @Body
+    </main>
+</div>

@@ -1,0 +1,51 @@
+@if (_visible)
+{
+    <div class="toast-container">
+        @foreach (var toast in _toasts)
+        {
+            <div class="toast toast--@toast.Type">
+                <span class="toast-icon">@GetIcon(toast.Type)</span>
+                <span>@toast.Message</span>
+                <button class="toast-dismiss" @onclick="() => RemoveToast(toast)">✕</button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private readonly List<ToastItem> _toasts = [];
+    private bool _visible;
+
+    public async Task ShowAsync(string message, string type = "success")
+    {
+        var toast = new ToastItem { Message = message, Type = type, Id = Guid.NewGuid() };
+        _toasts.Add(toast);
+        _visible = true;
+        StateHasChanged();
+
+        await Task.Delay(3500);
+        RemoveToast(toast);
+    }
+
+    private void RemoveToast(ToastItem toast)
+    {
+        _toasts.Remove(toast);
+        if (_toasts.Count == 0) _visible = false;
+        StateHasChanged();
+    }
+
+    private static string GetIcon(string type) => type switch
+    {
+        "success" => "✓",
+        "error" => "✕",
+        "info" => "ℹ",
+        _ => "●"
+    };
+
+    private class ToastItem
+    {
+        public Guid Id { get; set; }
+        public string Message { get; set; } = "";
+        public string Type { get; set; } = "success";
+    }
+}

@@ -1,0 +1,16 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/IndexedDb.Blazor/indexedDb.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\indexedDb.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"14572"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 30 Apr 2026 20:03:41 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/IndexedDb.Blazor/indexedDb.rdgebtoxyl.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\indexedDb.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"rdgebtoxyl"},{"Name":"integrity","Value":"sha256-kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc="},{"Name":"label","Value":"_content/IndexedDb.Blazor/indexedDb.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"14572"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 30 Apr 2026 20:03:41 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

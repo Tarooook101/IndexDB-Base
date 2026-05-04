@@ -1,0 +1,12 @@
+<div class="stat-card stat-card--@ColorClass">
+    <div class="stat-icon stat-icon--@ColorClass">@Icon</div>
+    <div class="stat-value">@Value</div>
+    <div class="stat-label">@Label</div>
+</div>
+
+@code {
+    [Parameter] public string Icon { get; set; } = "";
+    [Parameter] public string Value { get; set; } = "0";
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string ColorClass { get; set; } = "violet";
+}
