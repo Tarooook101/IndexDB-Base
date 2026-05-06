@@ -1,40 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{476757BC-9C2E-4E7F-83EC-702BFE83ACAC}|samples\\IndexedDb.WebApp\\IndexedDb.WebApp.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\samples\\indexeddb.webapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{476757BC-9C2E-4E7F-83EC-702BFE83ACAC}|samples\\IndexedDb.WebApp\\IndexedDb.WebApp.csproj|solutionrelative:samples\\indexeddb.webapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\abstractions\\iindexeddbstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\abstractions\\iindexeddbstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\services\\indexeddbstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\services\\indexeddbstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\internal\\jsinteropservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\internal\\jsinteropservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\configuration\\storeschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\configuration\\storeschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\configuration\\indexschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\configuration\\indexschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\configuration\\cacheoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\configuration\\cacheoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|c:\\users\\ahmed\\desktop\\indexdb-base\\src\\indexeddb.blazor\\configuration\\cachebuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0A2E0DCB-C43D-4E1A-A37A-9ED1469079FB}|src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj|solutionrelative:src\\indexeddb.blazor\\configuration\\cachebuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -42,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -55,103 +22,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\samples\\IndexedDb.WebApp\\Program.cs",
-              "RelativeDocumentMoniker": "samples\\IndexedDb.WebApp\\Program.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\samples\\IndexedDb.WebApp\\Program.cs",
-              "RelativeToolTip": "samples\\IndexedDb.WebApp\\Program.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACYAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:48:09.812Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "StoreSchema.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\StoreSchema.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Configuration\\StoreSchema.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\StoreSchema.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Configuration\\StoreSchema.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:43:24.341Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IndexSchema.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\IndexSchema.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Configuration\\IndexSchema.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\IndexSchema.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Configuration\\IndexSchema.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:43:23.948Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "CacheOptions.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\CacheOptions.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Configuration\\CacheOptions.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\CacheOptions.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Configuration\\CacheOptions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:43:23.503Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "CacheBuilder.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\CacheBuilder.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Configuration\\CacheBuilder.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Configuration\\CacheBuilder.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Configuration\\CacheBuilder.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:43:23.071Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "JsInteropService.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Internal\\JsInteropService.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Internal\\JsInteropService.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Internal\\JsInteropService.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Internal\\JsInteropService.cs",
-              "ViewState": "AgIAAJQAAAAAAAAAAADwvyMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:30:55.578Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "IndexedDbStore.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Services\\IndexedDbStore.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Services\\IndexedDbStore.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Services\\IndexedDbStore.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Services\\IndexedDbStore.cs",
-              "ViewState": "AgIAAJQAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:30:54.543Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "IIndexedDbStore.cs",
-              "DocumentMoniker": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Abstractions\\IIndexedDbStore.cs",
-              "RelativeDocumentMoniker": "src\\IndexedDb.Blazor\\Abstractions\\IIndexedDbStore.cs",
-              "ToolTip": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\Abstractions\\IIndexedDbStore.cs",
-              "RelativeToolTip": "src\\IndexedDb.Blazor\\Abstractions\\IIndexedDbStore.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-06T21:30:52.839Z"
             }
           ]
         },
