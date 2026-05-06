@@ -1,313 +1,245 @@
 @page "/"
 @inject ProductService ProductService
+@inject SessionEventService SessionEventService
 @implements IDisposable
 
-<PageTitle>IndexedDB Explorer — Product Inventory</PageTitle>
+<PageTitle>IndexedDB Explorer</PageTitle>
 
-<div class="stats-grid">
-    <StatsCard Icon="📦" Value="@_totalProducts.ToString()" Label="Total Products" ColorClass="violet" />
-    <StatsCard Icon="🏷️" Value="@_uniqueCategories.ToString()" Label="Categories" ColorClass="cyan" />
-    <StatsCard Icon="💰" Value="@_totalValue.ToString("C2")" Label="Total Value" ColorClass="emerald" />
-    <StatsCard Icon="⚠️" Value="@_lowStockCount.ToString()" Label="Low Stock" ColorClass="amber" />
+<div class="page-tabs">
+    <button class="tab-btn @(_activeTab == "products" ? "tab-btn--active" : "")" @onclick='() => SetTab("products")'>
+        📦 Products Store
+    </button>
+    <button class="tab-btn @(_activeTab == "events" ? "tab-btn--active" : "")" @onclick='() => SetTab("events")'>
+        ⚡ TTL / Events Tester
+    </button>
 </div>
 
-<div class="toolbar">
-    <div class="toolbar-left">
-        <div class="search-box">
-            <input type="text" placeholder="Search products..."
-                   @bind="_searchTerm" @bind:event="oninput" @bind:after="ApplyFilters" />
-        </div>
-        <select class="filter-select" @bind="_categoryFilter" @bind:after="ApplyFilters">
-            <option value="">All Categories</option>
-            @foreach (var cat in _categories)
-            {
-                <option value="@cat">@cat</option>
-            }
-        </select>
+@if (_activeTab == "products")
+{
+    <div class="stats-grid">
+        <StatsCard Icon="📦" Value="@_totalProducts.ToString()" Label="Total Products" ColorClass="violet" />
+        <StatsCard Icon="🏷️" Value="@_uniqueCategories.ToString()" Label="Categories" ColorClass="cyan" />
+        <StatsCard Icon="💰" Value="@_totalValue.ToString("C2")" Label="Total Value" ColorClass="emerald" />
+        <StatsCard Icon="⚠️" Value="@_lowStockCount.ToString()" Label="Low Stock" ColorClass="amber" />
     </div>
-    <div class="toolbar-right">
-        <button class="btn btn-ghost btn-sm" @onclick="SeedDataAsync" title="Seed sample data">
-            🌱 Seed Data
-        </button>
-        <button class="btn btn-ghost btn-sm" @onclick="ConfirmClearAll" title="Clear all records">
-            🗑️ Clear All
-        </button>
-        <button class="btn btn-primary" @onclick="OpenCreateModal">
-            ＋ Add Product
-        </button>
-    </div>
-</div>
 
-<div class="data-card">
-    @if (_loading)
-    {
-        <div class="empty-state">
-            <div class="empty-state-icon">⏳</div>
-            <div class="empty-state-title">Loading products...</div>
-        </div>
-    }
-    else if (!_filteredProducts.Any())
-    {
-        <div class="empty-state">
-            <div class="empty-state-icon">📋</div>
-            <div class="empty-state-title">No products found</div>
-            <div class="empty-state-desc">
-                @(string.IsNullOrEmpty(_searchTerm) && string.IsNullOrEmpty(_categoryFilter)
-                    ? "Add your first product or seed sample data to get started."
-                    : "Try adjusting your search or filter criteria.")
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="search-box">
+                <input type="text" placeholder="Search products..."
+                       @bind="_searchTerm" @bind:event="oninput" @bind:after="ApplyFilters" />
             </div>
-            @if (string.IsNullOrEmpty(_searchTerm) && string.IsNullOrEmpty(_categoryFilter))
-            {
-                <button class="btn btn-primary" @onclick="OpenCreateModal">＋ Add Product</button>
-            }
-        </div>
-    }
-    else
-    {
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Product</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Qty</th>
-                    <th class="hide-mobile">Status</th>
-                    <th class="hide-mobile">Created</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var product in _filteredProducts)
+            <select class="filter-select" @bind="_categoryFilter" @bind:after="ApplyFilters">
+                <option value="">All Categories</option>
+                @foreach (string cat in _categories)
                 {
-                    <tr>
-                        <td style="color: var(--text-muted); font-variant-numeric: tabular-nums;">#@product.Id</td>
-                        <td>
-                            <div class="product-name">@product.Name</div>
-                            @if (!string.IsNullOrEmpty(product.Description))
-                            {
-                                <div class="product-desc">@product.Description</div>
-                            }
-                        </td>
-                        <td>
-                            <span class="category-badge category-badge--@GetCategoryClass(product.Category)">
-                                @product.Category
-                            </span>
-                        </td>
-                        <td class="price-value">$@product.Price.ToString("N2")</td>
-                        <td>
-                            <span class="quantity-value @(product.Quantity < 10 ? "quantity-low" : "")">
-                                @product.Quantity
-                            </span>
-                        </td>
-                        <td class="hide-mobile">
-                            <span class="status-dot @(product.IsActive ? "status-dot--active" : "status-dot--inactive")">
-                                @(product.IsActive ? "Active" : "Inactive")
-                            </span>
-                        </td>
-                        <td class="hide-mobile">
-                            <span class="date-value">@product.CreatedAt.ToString("MMM dd, yyyy")</span>
-                        </td>
-                        <td>
-                            <div class="actions-cell">
-                                <button class="btn btn-ghost btn-icon btn-sm" @onclick="() => OpenEditModal(product)" title="Edit">
-                                    ✏️
-                                </button>
-                                <button class="btn btn-ghost btn-icon btn-sm" @onclick="() => ShowDeleteConfirm(product)" title="Delete">
-                                    🗑️
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
+                    <option value="@cat">@cat</option>
                 }
-            </tbody>
-        </table>
-
-        <div class="table-footer">
-            <span>Showing @_filteredProducts.Count of @_totalProducts products</span>
-            <span>Total filtered value: $@_filteredProducts.Sum(p => p.Price * p.Quantity).ToString("N2")</span>
+            </select>
         </div>
-    }
-</div>
+        <div class="toolbar-right">
+            <button class="btn btn-ghost btn-sm" @onclick="SeedDataAsync" title="Seed sample data">
+                🌱 Seed Data
+            </button>
+            <button class="btn btn-ghost btn-sm" @onclick="ConfirmClearAll" title="Clear all records">
+                🗑️ Clear All
+            </button>
+            <button class="btn btn-primary" @onclick="OpenCreateModal">
+                ＋ Add Product
+            </button>
+        </div>
+    </div>
+
+    <div class="data-card">
+        @if (_loading)
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">⏳</div>
+                <div class="empty-state-title">Loading products...</div>
+            </div>
+        }
+        else if (!_filteredProducts.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <div class="empty-state-title">No products found</div>
+                <div class="empty-state-desc">
+                    @(string.IsNullOrEmpty(_searchTerm) && string.IsNullOrEmpty(_categoryFilter)
+                        ? "Add your first product or seed sample data to get started."
+                        : "Try adjusting your search or filter criteria.")
+                </div>
+                @if (string.IsNullOrEmpty(_searchTerm) && string.IsNullOrEmpty(_categoryFilter))
+                {
+                    <button class="btn btn-primary" @onclick="OpenCreateModal">＋ Add Product</button>
+                }
+            </div>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th class="hide-mobile">Status</th>
+                        <th class="hide-mobile">Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Product product in _filteredProducts)
+                    {
+                        <tr>
+                            <td style="color: var(--text-muted); font-variant-numeric: tabular-nums;">#@product.Id</td>
+                            <td>
+                                <div class="product-name">@product.Name</div>
+                                @if (!string.IsNullOrEmpty(product.Description))
+                                {
+                                    <div class="product-desc">@product.Description</div>
+                                }
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--@GetCategoryClass(product.Category)">
+                                    @product.Category
+                                </span>
+                            </td>
+                            <td class="price-value">$@product.Price.ToString("N2")</td>
+                            <td>
+                                <span class="quantity-value @(product.Quantity < 10 ? "quantity-low" : "")">
+                                    @product.Quantity
+                                </span>
+                            </td>
+                            <td class="hide-mobile">
+                                <span class="status-dot @(product.IsActive ? "status-dot--active" : "status-dot--inactive")">
+                                    @(product.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td class="hide-mobile">
+                                <span class="date-value">@product.CreatedAt.ToString("MMM dd, yyyy")</span>
+                            </td>
+                            <td>
+                                <div class="actions-cell">
+                                    <button class="btn btn-ghost btn-icon btn-sm" @onclick="() => OpenEditModal(product)" title="Edit">
+                                        ✏️
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon btn-sm" @onclick="() => ShowDeleteConfirm(product)" title="Delete">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="table-footer">
+                <span>Showing @_filteredProducts.Count of @_totalProducts products</span>
+                <span>Total filtered value: $@_filteredProducts.Sum(p => p.Price * p.Quantity).ToString("N2")</span>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <!-- ── TTL / Events Tester ───────────────────────────────────────── -->
+    <div class="stats-grid">
+        <StatsCard Icon="⚡" Value="@_eventsInDb.ToString()" Label="Events in DB" ColorClass="violet" />
+        <StatsCard Icon="⏱️" Value="5s" Label="TTL (Session Events)" ColorClass="amber" />
+        <StatsCard Icon="🔑" Value="ProductsDb + SessionEventsDb" Label="Keyed Stores" ColorClass="cyan" />
+        <StatsCard Icon="💡" Value="Lazy" Label="Eviction Mode" ColorClass="emerald" />
+    </div>
+
+    <div class="ttl-explainer data-card" style="margin-bottom: 1.25rem;">
+        <div style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: .5rem;">
+            🧪 How the TTL Test Works
+        </div>
+        <p style="color: var(--text-muted); font-size: .875rem; line-height: 1.6; margin: 0;">
+            Events written to <strong>SessionEvents</strong> have a <strong>5-second TTL</strong> with <strong>Lazy Eviction</strong>.
+            Each event is stamped with a hidden <code style="color: var(--accent-cyan);">_expiry</code> timestamp in IndexedDB.
+            Nothing happens on a background timer — expiry is enforced <em>at read time</em> by the JavaScript layer.
+            Click <strong>Write Event</strong>, wait 6 seconds, then click <strong>Read Events</strong> to see the record vanish automatically. 🧹
+        </p>
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <input class="search-box" style="width: 260px;" type="text"
+                   placeholder="Event action label…"
+                   @bind="_newEventAction" />
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-primary" @onclick="WriteEventAsync" disabled="@_eventsLoading">
+                ✍️ Write Event (TTL 5s)
+            </button>
+            <button class="btn btn-ghost btn-sm" @onclick="ReadEventsAsync" disabled="@_eventsLoading">
+                🔍 Read Events
+            </button>
+            <button class="btn btn-ghost btn-sm" @onclick="ClearEventsAsync" disabled="@_eventsLoading">
+                🗑️ Clear All Events
+            </button>
+        </div>
+    </div>
+
+    <div class="data-card">
+        @if (_eventsLoading)
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">⏳</div>
+                <div class="empty-state-title">Working…</div>
+            </div>
+        }
+        else if (!_sessionEvents.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">⚡</div>
+                <div class="empty-state-title">No live events</div>
+                <div class="empty-state-desc">Write an event and then read within 5 seconds to see it. After expiry it will disappear automatically.</div>
+            </div>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
+                        <th>TTL Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (SessionEvent ev in _sessionEvents)
+                    {
+                        bool isExpiringSoon = (ev.Timestamp.AddSeconds(5) - DateTime.Now).TotalSeconds < 2;
+                        <tr>
+                            <td style="color: var(--text-muted);">#@ev.Id</td>
+                            <td><strong style="color: var(--text-primary);">@ev.Action</strong></td>
+                            <td style="color: var(--text-muted); font-size: .85rem;">@ev.Details</td>
+                            <td><span class="date-value">@ev.Timestamp.ToString("HH:mm:ss")</span></td>
+                            <td>
+                                <span class="status-dot @(isExpiringSoon ? "status-dot--inactive" : "status-dot--active")">
+                                    @(isExpiringSoon ? "⚠️ Expiring" : "✅ Live")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="table-footer">
+                <span>@_sessionEvents.Count live event(s) returned</span>
+                <span style="color: var(--accent-amber);">⏱️ Events expire 5s after write — hit Read to see lazy eviction in action</span>
+            </div>
+        }
+    </div>
+}
 
 <ProductFormModal @ref="_formModal" OnSubmit="HandleFormSubmitAsync" />
 <ConfirmModal @ref="_deleteModal" OnConfirmed="HandleDeleteConfirmedAsync" />
 <ConfirmModal @ref="_clearModal" OnConfirmed="HandleClearConfirmedAsync" />
 <ToastNotification @ref="_toast" />
 
-@code {
-    private List<Product> _allProducts = [];
-    private List<Product> _filteredProducts = [];
-    private List<string> _categories = [];
-    private string _searchTerm = "";
-    private string _categoryFilter = "";
-    private bool _loading = true;
 
-    private int _totalProducts;
-    private int _uniqueCategories;
-    private decimal _totalValue;
-    private int _lowStockCount;
-
-    private ProductFormModal _formModal = null!;
-    private ConfirmModal _deleteModal = null!;
-    private ConfirmModal _clearModal = null!;
-    private ToastNotification _toast = null!;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            await LoadDataAsync();
-            _loading = false;
-            StateHasChanged();
-        }
-    }
-
-    private async Task LoadDataAsync()
-    {
-        try
-        {
-            var products = await ProductService.GetAllAsync();
-            _allProducts = products.OrderByDescending(p => p.Id).ToList();
-            UpdateStats();
-            ApplyFilters();
-        }
-        catch (Exception ex)
-        {
-            await _toast.ShowAsync($"Failed to load: {ex.Message}", "error");
-        }
-    }
-
-    private void UpdateStats()
-    {
-        _totalProducts = _allProducts.Count;
-        _uniqueCategories = _allProducts.Select(p => p.Category).Where(c => !string.IsNullOrEmpty(c)).Distinct().Count();
-        _totalValue = _allProducts.Sum(p => p.Price * p.Quantity);
-        _lowStockCount = _allProducts.Count(p => p.Quantity < 10 && p.IsActive);
-        _categories = _allProducts.Select(p => p.Category).Where(c => !string.IsNullOrEmpty(c)).Distinct().OrderBy(c => c).ToList();
-    }
-
-    private void ApplyFilters()
-    {
-        var query = _allProducts.AsEnumerable();
-
-        if (!string.IsNullOrWhiteSpace(_searchTerm))
-        {
-            var term = _searchTerm.Trim();
-            query = query.Where(p =>
-                p.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                p.Description.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                p.Category.Contains(term, StringComparison.OrdinalIgnoreCase));
-        }
-
-        if (!string.IsNullOrWhiteSpace(_categoryFilter))
-        {
-            query = query.Where(p => p.Category.Equals(_categoryFilter, StringComparison.OrdinalIgnoreCase));
-        }
-
-        _filteredProducts = query.ToList();
-    }
-
-    private void OpenCreateModal() => _formModal.OpenForCreate();
-
-    private void OpenEditModal(Product product) => _formModal.OpenForEdit(product);
-
-    private void ShowDeleteConfirm(Product product) => _deleteModal.Show(product.Id, product.Name);
-
-    private void ConfirmClearAll() => _clearModal.Show(0, "ALL products");
-
-    private async Task HandleFormSubmitAsync(Product product)
-    {
-        try
-        {
-            if (!product.Id.HasValue || product.Id.Value == 0)
-            {
-                product.Id = null; // Ensure it's null for IndexedDB auto-increment
-                await ProductService.AddAsync(product);
-                await _toast.ShowAsync($"'{product.Name}' added successfully!", "success");
-            }
-            else
-            {
-                await ProductService.UpdateAsync(product);
-                await _toast.ShowAsync($"'{product.Name}' updated successfully!", "success");
-            }
-            await LoadDataAsync();
-        }
-        catch (Exception ex)
-        {
-            await _toast.ShowAsync($"Error: {ex.Message}", "error");
-        }
-    }
-
-    private async Task HandleDeleteConfirmedAsync(int? id)
-    {
-        try
-        {
-            var product = _allProducts.FirstOrDefault(p => p.Id == id);
-            await ProductService.DeleteAsync(id);
-            await _toast.ShowAsync($"'{product?.Name ?? "Product"}' deleted.", "info");
-            await LoadDataAsync();
-        }
-        catch (Exception ex)
-        {
-            await _toast.ShowAsync($"Delete failed: {ex.Message}", "error");
-        }
-    }
-
-    private async Task HandleClearConfirmedAsync(int? _)
-    {
-        try
-        {
-            await ProductService.ClearAllAsync();
-            await _toast.ShowAsync("All products cleared.", "info");
-            await LoadDataAsync();
-        }
-        catch (Exception ex)
-        {
-            await _toast.ShowAsync($"Clear failed: {ex.Message}", "error");
-        }
-    }
-
-    private async Task SeedDataAsync()
-    {
-        try
-        {
-            var sampleProducts = new List<Product>
-            {
-                new() { Name = "Wireless Headphones", Category = "Electronics", Price = 79.99m, Quantity = 45, Description = "Bluetooth 5.0 with noise cancellation", IsActive = true },
-                new() { Name = "Running Shoes", Category = "Sports", Price = 129.99m, Quantity = 23, Description = "Lightweight with cushioned sole", IsActive = true },
-                new() { Name = "Organic Coffee Beans", Category = "Food", Price = 24.99m, Quantity = 150, Description = "Single-origin Arabica from Colombia", IsActive = true },
-                new() { Name = "TypeScript Handbook", Category = "Books", Price = 39.99m, Quantity = 5, Description = "Complete guide to TypeScript development", IsActive = true },
-                new() { Name = "Smart Watch", Category = "Electronics", Price = 299.99m, Quantity = 12, Description = "Heart rate, GPS, and fitness tracking", IsActive = true },
-                new() { Name = "Winter Jacket", Category = "Clothing", Price = 189.99m, Quantity = 8, Description = "Water-resistant insulated puffer", IsActive = true },
-                new() { Name = "Yoga Mat", Category = "Sports", Price = 34.99m, Quantity = 67, Description = "Non-slip eco-friendly material", IsActive = true },
-                new() { Name = "Desk Lamp", Category = "Home", Price = 49.99m, Quantity = 3, Description = "LED with adjustable brightness", IsActive = false },
-                new() { Name = "Protein Bars (12-pack)", Category = "Food", Price = 29.99m, Quantity = 200, Description = "High protein, low sugar snack bars", IsActive = true },
-                new() { Name = "Mechanical Keyboard", Category = "Electronics", Price = 149.99m, Quantity = 18, Description = "Cherry MX switches, RGB backlight", IsActive = true },
-            };
-
-            await ProductService.AddBatchAsync(sampleProducts);
-            await _toast.ShowAsync("10 sample products added!", "success");
-            await LoadDataAsync();
-        }
-        catch (Exception ex)
-        {
-            await _toast.ShowAsync($"Seed failed: {ex.Message}", "error");
-        }
-    }
-
-    private static string GetCategoryClass(string category) => category?.ToLowerInvariant() switch
-    {
-        "electronics" => "electronics",
-        "clothing" => "clothing",
-        "food" => "food",
-        "books" => "books",
-        "sports" => "sports",
-        "home" => "home",
-        _ => "default"
-    };
-
-    public void Dispose()
-    {
-    }
-}

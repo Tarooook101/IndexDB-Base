@@ -3,14 +3,14 @@
     <StaticWebAssetEndpoint Include="_content/IndexedDb.Blazor/indexedDb.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\indexedDb.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"14572"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 30 Apr 2026 20:03:41 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-cu10P6yYEvn5LZxlUGeM2ut8y8je9tW/TCMt9ysga6o="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"17391"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022cu10P6yYEvn5LZxlUGeM2ut8y8je9tW/TCMt9ysga6o=\u0022"},{"Name":"Last-Modified","Value":"Wed, 06 May 2026 21:27:45 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/IndexedDb.Blazor/indexedDb.rdgebtoxyl.js">
+    <StaticWebAssetEndpoint Include="_content/IndexedDb.Blazor/indexedDb.q9jcqv7q6v.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\indexedDb.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"rdgebtoxyl"},{"Name":"integrity","Value":"sha256-kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc="},{"Name":"label","Value":"_content/IndexedDb.Blazor/indexedDb.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"14572"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 30 Apr 2026 20:03:41 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"q9jcqv7q6v"},{"Name":"integrity","Value":"sha256-cu10P6yYEvn5LZxlUGeM2ut8y8je9tW/TCMt9ysga6o="},{"Name":"label","Value":"_content/IndexedDb.Blazor/indexedDb.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"17391"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022cu10P6yYEvn5LZxlUGeM2ut8y8je9tW/TCMt9ysga6o=\u0022"},{"Name":"Last-Modified","Value":"Wed, 06 May 2026 21:27:45 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
   </ItemGroup>
 </Project>

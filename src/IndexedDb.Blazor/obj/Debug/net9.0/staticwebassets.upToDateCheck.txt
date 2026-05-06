@@ -1,2 +1,2 @@
 wwwroot\indexedDb.js
-G:\Client-Cache-Project-Small\IndexDB\src\IndexedDb.Blazor\wwwroot\indexedDb.js
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\wwwroot\indexedDb.js

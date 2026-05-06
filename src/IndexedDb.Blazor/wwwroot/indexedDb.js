@@ -157,9 +157,12 @@ function getDb(dbName) {
  * @param {string} dataJson - JSON string of the record to add.
  * @returns {Promise<void>}
  */
-export function addRecord(dbName, storeName, dataJson) {
+export function addRecord(dbName, storeName, dataJson, expiry) {
     const db = getDb(dbName);
     const data = JSON.parse(dataJson);
+    if (expiry) {
+        data._expiry = expiry;
+    }
 
     return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, "readwrite");
@@ -189,9 +192,12 @@ export function addRecord(dbName, storeName, dataJson) {
  * @param {string} dataJson - JSON string of the record to put.
  * @returns {Promise<void>}
  */
-export function putRecord(dbName, storeName, dataJson) {
+export function putRecord(dbName, storeName, dataJson, expiry) {
     const db = getDb(dbName);
     const data = JSON.parse(dataJson);
+    if (expiry) {
+        data._expiry = expiry;
+    }
 
     return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, "readwrite");
@@ -231,7 +237,19 @@ export function getRecord(dbName, storeName, key) {
 
         request.onsuccess = (event) => {
             const result = event.target.result;
-            resolve(result !== undefined ? JSON.stringify(result) : null);
+            if (result !== undefined) {
+                if (result._expiry && Date.now() > result._expiry) {
+                    setTimeout(() => {
+                        const deleteTx = db.transaction(storeName, "readwrite");
+                        deleteTx.objectStore(storeName).delete(key);
+                    }, 0);
+                    resolve(null);
+                } else {
+                    resolve(JSON.stringify(result));
+                }
+            } else {
+                resolve(null);
+            }
         };
 
         request.onerror = (event) => {
@@ -257,7 +275,29 @@ export function getAllRecords(dbName, storeName) {
         const request = store.getAll();
 
         request.onsuccess = (event) => {
-            resolve(JSON.stringify(event.target.result || []));
+            const results = event.target.result || [];
+            const now = Date.now();
+            const validResults = [];
+            const expiredKeys = [];
+
+            for (const item of results) {
+                if (item._expiry && now > item._expiry) {
+                    const key = store.keyPath ? item[store.keyPath] : undefined;
+                    if (key !== undefined) expiredKeys.push(key);
+                } else {
+                    validResults.push(item);
+                }
+            }
+
+            if (expiredKeys.length > 0) {
+                setTimeout(() => {
+                    const deleteTx = db.transaction(storeName, "readwrite");
+                    const objStore = deleteTx.objectStore(storeName);
+                    expiredKeys.forEach(k => objStore.delete(k));
+                }, 0);
+            }
+
+            resolve(JSON.stringify(validResults));
         };
 
         request.onerror = (event) => {
@@ -383,7 +423,29 @@ export function getAllByIndex(dbName, storeName, indexName, value) {
         const request = index.getAll(value);
 
         request.onsuccess = (event) => {
-            resolve(JSON.stringify(event.target.result || []));
+            const results = event.target.result || [];
+            const now = Date.now();
+            const validResults = [];
+            const expiredKeys = [];
+
+            for (const item of results) {
+                if (item._expiry && now > item._expiry) {
+                    const key = store.keyPath ? item[store.keyPath] : undefined;
+                    if (key !== undefined) expiredKeys.push(key);
+                } else {
+                    validResults.push(item);
+                }
+            }
+
+            if (expiredKeys.length > 0) {
+                setTimeout(() => {
+                    const deleteTx = db.transaction(storeName, "readwrite");
+                    const objStore = deleteTx.objectStore(storeName);
+                    expiredKeys.forEach(k => objStore.delete(k));
+                }, 0);
+            }
+
+            resolve(JSON.stringify(validResults));
         };
 
         request.onerror = (event) => {
@@ -401,7 +463,7 @@ export function getAllByIndex(dbName, storeName, indexName, value) {
  * @param {string} dataArrayJson - JSON string of an array of records to add.
  * @returns {Promise<void>}
  */
-export function addBatchRecords(dbName, storeName, dataArrayJson) {
+export function addBatchRecords(dbName, storeName, dataArrayJson, expiry) {
     const db = getDb(dbName);
     const items = JSON.parse(dataArrayJson);
 
@@ -414,6 +476,9 @@ export function addBatchRecords(dbName, storeName, dataArrayJson) {
         const store = tx.objectStore(storeName);
 
         for (const item of items) {
+            if (expiry) {
+                item._expiry = expiry;
+            }
             store.put(item);
         }
 

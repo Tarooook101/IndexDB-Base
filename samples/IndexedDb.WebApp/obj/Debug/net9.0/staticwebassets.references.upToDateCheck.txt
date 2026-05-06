@@ -1,1 +1,9 @@
 G:\Client-Cache-Project-Small\IndexDB\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ahmed\Desktop\IndexDB-Base\src\IndexedDb.Blazor\obj\Debug\net9.0\staticwebassets.build.json

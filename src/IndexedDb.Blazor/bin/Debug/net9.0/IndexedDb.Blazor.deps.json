@@ -30,8 +30,7 @@
       },
       "Microsoft.AspNetCore.Components/9.0.0": {
         "dependencies": {
-          "Microsoft.AspNetCore.Authorization": "9.0.0",
-          "Microsoft.AspNetCore.Components.Analyzers": "9.0.0"
+          "Microsoft.AspNetCore.Authorization": "9.0.0"
         },
         "runtime": {
           "lib/net9.0/Microsoft.AspNetCore.Components.dll": {
@@ -40,7 +39,6 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Components.Analyzers/9.0.0": {},
       "Microsoft.AspNetCore.Components.Forms/9.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.Components": "9.0.0"
@@ -154,13 +152,6 @@
       "sha512": "sha512-xKzY0LRqWrwuPVzKIF9k1kC21NrLmIE2qPhhKlInEAdYqNe8qcMoPWZy7fo1uScHkz5g73nTqDDra3+aAV7mTQ==",
       "path": "microsoft.aspnetcore.components/9.0.0",
       "hashPath": "microsoft.aspnetcore.components.9.0.0.nupkg.sha512"
-    },
-    "Microsoft.AspNetCore.Components.Analyzers/9.0.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-maOE1qlJ9hf1Fb7PhFLw9bgP9mWckuDOcn1uKNt9/msdJG2YHl3cPRHojYa6CxliGHIXL8Da4qPgeUc4CaOoeg==",
-      "path": "microsoft.aspnetcore.components.analyzers/9.0.0",
-      "hashPath": "microsoft.aspnetcore.components.analyzers.9.0.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Components.Forms/9.0.0": {
       "type": "package",

@@ -1,20 +1,18 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using IndexedDb.Blazor.Abstractions;
+using IndexedDb.Blazor.Configuration;
 using IndexedDb.Blazor.Internal;
 
 namespace IndexedDb.Blazor.Services;
 
-/// <summary>
-/// Provides type-safe CRUD operations for a single IndexedDB object store.
-/// Handles JSON serialization/deserialization between C# and the JavaScript layer.
-/// </summary>
-/// <typeparam name="T">The CLR type of the records in this store.</typeparam>
 internal sealed class IndexedDbStore<T> : IIndexedDbStore<T> where T : class
 {
-    private readonly string _databaseName;
+    private readonly CacheOptions _options;
     private readonly JsInteropService _interop;
     private readonly ILogger _logger;
+    private bool _initialized;
+    private readonly SemaphoreSlim _initLock = new(1, 1);
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -24,41 +22,110 @@ internal sealed class IndexedDbStore<T> : IIndexedDbStore<T> where T : class
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     };
 
-    /// <inheritdoc />
-    public string StoreName { get; }
+    // IDENTITY
+    public string StoreName => _options.Schema?.Name ?? "DefaultStore";
 
-    public IndexedDbStore(string databaseName, string storeName, JsInteropService interop, ILogger logger)
+    public IndexedDbStore(CacheOptions options, JsInteropService interop, ILoggerFactory loggerFactory)
     {
-        _databaseName = databaseName ?? throw new ArgumentNullException(nameof(databaseName));
-        StoreName = storeName ?? throw new ArgumentNullException(nameof(storeName));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
         _interop = interop ?? throw new ArgumentNullException(nameof(interop));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = loggerFactory.CreateLogger<IndexedDbStore<T>>();
     }
 
-    /// <inheritdoc />
-    public async Task AddAsync(T item, CancellationToken cancellationToken = default)
+    // INTERNAL
+    private async Task EnsureInitializedAsync(CancellationToken cancellationToken)
+    {
+        if (_initialized) return;
+
+        await _initLock.WaitAsync(cancellationToken);
+        try
+        {
+            if (_initialized) return;
+
+            StoreSchema storeSchema = _options.Schema ?? new StoreSchema(StoreName, typeof(T));
+
+            object[] storesPayload = new[]
+            {
+                new
+                {
+                    name = storeSchema.Name,
+                    keyPath = storeSchema.KeyPath,
+                    autoIncrement = storeSchema.AutoIncrement,
+                    indexes = storeSchema.Indexes.Select(idx => new
+                    {
+                        name = idx.Name,
+                        keyPath = idx.KeyPath,
+                        unique = idx.Unique,
+                        multiEntry = idx.MultiEntry
+                    }).ToArray()
+                }
+            };
+
+            string storesJson = JsonSerializer.Serialize(storesPayload, SerializerOptions);
+            int version = GetStableVersion(_options.Version);
+
+            await _interop.OpenDatabaseAsync(_options.CacheName, version, storesJson, cancellationToken);
+            _initialized = true;
+        }
+        finally
+        {
+            _initLock.Release();
+        }
+    }
+
+    private static int GetStableVersion(string versionStr)
+    {
+        if (string.IsNullOrWhiteSpace(versionStr)) return 1;
+
+        if (int.TryParse(versionStr.Replace("v", "", StringComparison.OrdinalIgnoreCase), out int parsedVersion) && parsedVersion > 0)
+        {
+            return parsedVersion;
+        }
+
+        unchecked
+        {
+            int hash = 23;
+            foreach (char c in versionStr)
+            {
+                hash = hash * 31 + c;
+            }
+            return Math.Abs(hash) == 0 ? 1 : Math.Abs(hash);
+        }
+    }
+
+    private long? GetExpiry(TimeSpan? ttl)
+    {
+        if (!_options.TtlEnabled && !ttl.HasValue) return null;
+        TimeSpan? activeTtl = ttl ?? _options.DefaultTtl;
+        if (!activeTtl.HasValue) return null;
+        return DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + (long)activeTtl.Value.TotalMilliseconds;
+    }
+
+    // CRUD
+    public async Task AddAsync(T item, TimeSpan? ttl = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(item);
+        await EnsureInitializedAsync(cancellationToken);
 
-        var json = JsonSerializer.Serialize(item, SerializerOptions);
-        await _interop.AddRecordAsync(_databaseName, StoreName, json, cancellationToken);
+        string json = JsonSerializer.Serialize(item, SerializerOptions);
+        await _interop.AddRecordAsync(_options.CacheName, StoreName, json, GetExpiry(ttl), cancellationToken);
     }
 
-    /// <inheritdoc />
-    public async Task PutAsync(T item, CancellationToken cancellationToken = default)
+    public async Task PutAsync(T item, TimeSpan? ttl = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(item);
+        await EnsureInitializedAsync(cancellationToken);
 
-        var json = JsonSerializer.Serialize(item, SerializerOptions);
-        await _interop.PutRecordAsync(_databaseName, StoreName, json, cancellationToken);
+        string json = JsonSerializer.Serialize(item, SerializerOptions);
+        await _interop.PutRecordAsync(_options.CacheName, StoreName, json, GetExpiry(ttl), cancellationToken);
     }
 
-    /// <inheritdoc />
     public async Task<T?> GetByKeyAsync<TKey>(TKey key, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(key);
+        await EnsureInitializedAsync(cancellationToken);
 
-        var json = await _interop.GetRecordAsync(_databaseName, StoreName, key, cancellationToken);
+        string? json = await _interop.GetRecordAsync(_options.CacheName, StoreName, key, cancellationToken);
 
         if (string.IsNullOrEmpty(json))
         {
@@ -69,64 +136,60 @@ internal sealed class IndexedDbStore<T> : IIndexedDbStore<T> where T : class
         return JsonSerializer.Deserialize<T>(json, SerializerOptions);
     }
 
-    /// <inheritdoc />
+    public async Task DeleteAsync<TKey>(TKey key, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        await EnsureInitializedAsync(cancellationToken);
+
+        await _interop.DeleteRecordAsync(_options.CacheName, StoreName, key, cancellationToken);
+    }
+
+    // QUERIES
     public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var json = await _interop.GetAllRecordsAsync(_databaseName, StoreName, cancellationToken);
+        await EnsureInitializedAsync(cancellationToken);
+        string json = await _interop.GetAllRecordsAsync(_options.CacheName, StoreName, cancellationToken);
 
         if (string.IsNullOrEmpty(json))
         {
             return Array.Empty<T>();
         }
 
-        var items = JsonSerializer.Deserialize<List<T>>(json, SerializerOptions);
+        List<T>? items = JsonSerializer.Deserialize<List<T>>(json, SerializerOptions);
         return items?.AsReadOnly() ?? (IReadOnlyList<T>)Array.Empty<T>();
     }
 
-    /// <inheritdoc />
-    public async Task DeleteAsync<TKey>(TKey key, CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(key);
-
-        await _interop.DeleteRecordAsync(_databaseName, StoreName, key, cancellationToken);
-    }
-
-    /// <inheritdoc />
-    public async Task ClearAsync(CancellationToken cancellationToken = default)
-    {
-        await _interop.ClearStoreAsync(_databaseName, StoreName, cancellationToken);
-    }
-
-    /// <inheritdoc />
     public async Task<int> CountAsync(CancellationToken cancellationToken = default)
     {
-        return await _interop.CountRecordsAsync(_databaseName, StoreName, cancellationToken);
+        await EnsureInitializedAsync(cancellationToken);
+        return await _interop.CountRecordsAsync(_options.CacheName, StoreName, cancellationToken);
     }
 
-    /// <inheritdoc />
     public async Task<IReadOnlyList<T>> GetAllByIndexAsync(
         string indexName, object value, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(indexName);
         ArgumentNullException.ThrowIfNull(value);
+        await EnsureInitializedAsync(cancellationToken);
 
-        var json = await _interop.GetAllByIndexAsync(_databaseName, StoreName, indexName, value, cancellationToken);
+        string json = await _interop.GetAllByIndexAsync(_options.CacheName, StoreName, indexName, value, cancellationToken);
 
         if (string.IsNullOrEmpty(json))
         {
             return Array.Empty<T>();
         }
 
-        var items = JsonSerializer.Deserialize<List<T>>(json, SerializerOptions);
+        List<T>? items = JsonSerializer.Deserialize<List<T>>(json, SerializerOptions);
         return items?.AsReadOnly() ?? (IReadOnlyList<T>)Array.Empty<T>();
     }
 
-    /// <inheritdoc />
-    public async Task AddBatchAsync(IEnumerable<T> items, CancellationToken cancellationToken = default)
+    // BULK
+    public async Task AddBatchAsync(IEnumerable<T> items, TimeSpan? ttl = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(items);
+        await EnsureInitializedAsync(cancellationToken);
 
-        var itemList = items as IList<T> ?? items.ToList();
+        IList<T> itemList = items as IList<T> ?? items.ToList();
 
         if (itemList.Count == 0)
         {
@@ -134,7 +197,13 @@ internal sealed class IndexedDbStore<T> : IIndexedDbStore<T> where T : class
             return;
         }
 
-        var json = JsonSerializer.Serialize(itemList, SerializerOptions);
-        await _interop.AddBatchRecordsAsync(_databaseName, StoreName, json, cancellationToken);
+        string json = JsonSerializer.Serialize(itemList, SerializerOptions);
+        await _interop.AddBatchRecordsAsync(_options.CacheName, StoreName, json, GetExpiry(ttl), cancellationToken);
+    }
+
+    public async Task ClearAsync(CancellationToken cancellationToken = default)
+    {
+        await EnsureInitializedAsync(cancellationToken);
+        await _interop.ClearStoreAsync(_options.CacheName, StoreName, cancellationToken);
     }
 }

@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "G:\\Client-Cache-Project-Small\\IndexDB\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj": {}
+    "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj": {}
   },
   "projects": {
-    "G:\\Client-Cache-Project-Small\\IndexDB\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj": {
+    "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "G:\\Client-Cache-Project-Small\\IndexDB\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj",
+        "projectUniqueName": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj",
         "projectName": "IndexedDb.Blazor",
-        "projectPath": "G:\\Client-Cache-Project-Small\\IndexDB\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj",
-        "packagesPath": "C:\\Users\\tarek\\.nuget\\packages\\",
-        "outputPath": "G:\\Client-Cache-Project-Small\\IndexDB\\src\\IndexedDb.Blazor\\obj\\",
+        "projectPath": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\IndexedDb.Blazor.csproj",
+        "packagesPath": "C:\\Users\\ahmed\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ahmed\\Desktop\\IndexDB-Base\\src\\IndexedDb.Blazor\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "D:\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\tarek\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ahmed\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -44,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net9.0": {
@@ -75,7 +75,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

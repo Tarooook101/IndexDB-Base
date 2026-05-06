@@ -12,12 +12,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>rdgebtoxyl</Fingerprint>
-      <Integrity>kXYhYjyrMKbXwBmhYHpKog77jAKDnEdo0Wy0Synogtc=</Integrity>
+      <Fingerprint>q9jcqv7q6v</Fingerprint>
+      <Integrity>cu10P6yYEvn5LZxlUGeM2ut8y8je9tW/TCMt9ysga6o=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>14572</FileLength>
-      <LastWriteTime>Thu, 30 Apr 2026 20:03:41 GMT</LastWriteTime>
+      <FileLength>17391</FileLength>
+      <LastWriteTime>Wed, 06 May 2026 21:27:45 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\indexedDb.js'))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>

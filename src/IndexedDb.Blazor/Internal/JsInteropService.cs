@@ -4,10 +4,6 @@ using IndexedDb.Blazor.Exceptions;
 
 namespace IndexedDb.Blazor.Internal;
 
-/// <summary>
-/// Internal service that manages the JavaScript module lifecycle and
-/// wraps all IndexedDB JS interop calls with error handling and logging.
-/// </summary>
 internal sealed class JsInteropService : IAsyncDisposable
 {
     private readonly IJSRuntime _jsRuntime;
@@ -25,9 +21,7 @@ internal sealed class JsInteropService : IAsyncDisposable
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>
-    /// Lazily imports the JavaScript module, ensuring thread-safe initialization.
-    /// </summary>
+    // INTERNAL
     private async ValueTask<IJSObjectReference> GetModuleAsync(CancellationToken cancellationToken = default)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
@@ -59,13 +53,12 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    // ─── Database Operations ────────────────────────────────────────────
-
+    // SETUP
     internal async Task OpenDatabaseAsync(string name, int version, string storesJson, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
+            IJSObjectReference module = await GetModuleAsync(ct);
             await module.InvokeVoidAsync("openDatabase", ct, name, version, storesJson);
             _logger.LogInformation("Opened IndexedDB database '{DatabaseName}' (v{Version})", name, version);
         }
@@ -80,7 +73,7 @@ internal sealed class JsInteropService : IAsyncDisposable
     {
         try
         {
-            var module = await GetModuleAsync(ct);
+            IJSObjectReference module = await GetModuleAsync(ct);
             await module.InvokeVoidAsync("closeDatabase", ct, dbName);
             _logger.LogInformation("Closed IndexedDB database '{DatabaseName}'", dbName);
         }
@@ -95,7 +88,7 @@ internal sealed class JsInteropService : IAsyncDisposable
     {
         try
         {
-            var module = await GetModuleAsync(ct);
+            IJSObjectReference module = await GetModuleAsync(ct);
             await module.InvokeVoidAsync("deleteDatabase", ct, dbName);
             _logger.LogInformation("Deleted IndexedDB database '{DatabaseName}'", dbName);
         }
@@ -106,14 +99,13 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    // ─── Store CRUD Operations ──────────────────────────────────────────
-
-    internal async Task AddRecordAsync(string dbName, string storeName, string dataJson, CancellationToken ct = default)
+    // CRUD
+    internal async Task AddRecordAsync(string dbName, string storeName, string dataJson, long? expiry, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            await module.InvokeVoidAsync("addRecord", ct, dbName, storeName, dataJson);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            await module.InvokeVoidAsync("addRecord", ct, dbName, storeName, dataJson, expiry);
             _logger.LogDebug("Added record to '{StoreName}' in '{DatabaseName}'", storeName, dbName);
         }
         catch (JSException ex)
@@ -123,12 +115,12 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    internal async Task PutRecordAsync(string dbName, string storeName, string dataJson, CancellationToken ct = default)
+    internal async Task PutRecordAsync(string dbName, string storeName, string dataJson, long? expiry, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            await module.InvokeVoidAsync("putRecord", ct, dbName, storeName, dataJson);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            await module.InvokeVoidAsync("putRecord", ct, dbName, storeName, dataJson, expiry);
             _logger.LogDebug("Put (upserted) record in '{StoreName}' in '{DatabaseName}'", storeName, dbName);
         }
         catch (JSException ex)
@@ -142,8 +134,8 @@ internal sealed class JsInteropService : IAsyncDisposable
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            var result = await module.InvokeAsync<string?>("getRecord", ct, dbName, storeName, key);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            string? result = await module.InvokeAsync<string?>("getRecord", ct, dbName, storeName, key);
             _logger.LogDebug("Retrieved record from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
             return result;
         }
@@ -154,27 +146,11 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    internal async Task<string> GetAllRecordsAsync(string dbName, string storeName, CancellationToken ct = default)
-    {
-        try
-        {
-            var module = await GetModuleAsync(ct);
-            var result = await module.InvokeAsync<string>("getAllRecords", ct, dbName, storeName);
-            _logger.LogDebug("Retrieved all records from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
-            return result;
-        }
-        catch (JSException ex)
-        {
-            _logger.LogError(ex, "Failed to get all records from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
-            throw new IndexedDbException($"Failed to get all records from store '{storeName}'.", dbName, storeName, ex);
-        }
-    }
-
     internal async Task DeleteRecordAsync(string dbName, string storeName, object key, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
+            IJSObjectReference module = await GetModuleAsync(ct);
             await module.InvokeVoidAsync("deleteRecord", ct, dbName, storeName, key);
             _logger.LogDebug("Deleted record from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
         }
@@ -185,18 +161,20 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    internal async Task ClearStoreAsync(string dbName, string storeName, CancellationToken ct = default)
+    // QUERIES
+    internal async Task<string> GetAllRecordsAsync(string dbName, string storeName, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            await module.InvokeVoidAsync("clearStore", ct, dbName, storeName);
-            _logger.LogDebug("Cleared store '{StoreName}' in '{DatabaseName}'", storeName, dbName);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            string result = await module.InvokeAsync<string>("getAllRecords", ct, dbName, storeName);
+            _logger.LogDebug("Retrieved all records from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
+            return result;
         }
         catch (JSException ex)
         {
-            _logger.LogError(ex, "Failed to clear store '{StoreName}' in '{DatabaseName}'", storeName, dbName);
-            throw new IndexedDbException($"Failed to clear store '{storeName}'.", dbName, storeName, ex);
+            _logger.LogError(ex, "Failed to get all records from '{StoreName}' in '{DatabaseName}'", storeName, dbName);
+            throw new IndexedDbException($"Failed to get all records from store '{storeName}'.", dbName, storeName, ex);
         }
     }
 
@@ -204,8 +182,8 @@ internal sealed class JsInteropService : IAsyncDisposable
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            var count = await module.InvokeAsync<int>("countRecords", ct, dbName, storeName);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            int count = await module.InvokeAsync<int>("countRecords", ct, dbName, storeName);
             _logger.LogDebug("Counted {Count} records in '{StoreName}' in '{DatabaseName}'", count, storeName, dbName);
             return count;
         }
@@ -221,8 +199,8 @@ internal sealed class JsInteropService : IAsyncDisposable
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            var result = await module.InvokeAsync<string>("getAllByIndex", ct, dbName, storeName, indexName, value);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            string result = await module.InvokeAsync<string>("getAllByIndex", ct, dbName, storeName, indexName, value);
             _logger.LogDebug(
                 "Retrieved records by index '{IndexName}' from '{StoreName}' in '{DatabaseName}'",
                 indexName, storeName, dbName);
@@ -238,12 +216,13 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    internal async Task AddBatchRecordsAsync(string dbName, string storeName, string dataArrayJson, CancellationToken ct = default)
+    // BULK
+    internal async Task AddBatchRecordsAsync(string dbName, string storeName, string dataArrayJson, long? expiry, CancellationToken ct = default)
     {
         try
         {
-            var module = await GetModuleAsync(ct);
-            await module.InvokeVoidAsync("addBatchRecords", ct, dbName, storeName, dataArrayJson);
+            IJSObjectReference module = await GetModuleAsync(ct);
+            await module.InvokeVoidAsync("addBatchRecords", ct, dbName, storeName, dataArrayJson, expiry);
             _logger.LogDebug("Batch added records to '{StoreName}' in '{DatabaseName}'", storeName, dbName);
         }
         catch (JSException ex)
@@ -253,8 +232,22 @@ internal sealed class JsInteropService : IAsyncDisposable
         }
     }
 
-    // ─── Dispose ────────────────────────────────────────────────────────
+    internal async Task ClearStoreAsync(string dbName, string storeName, CancellationToken ct = default)
+    {
+        try
+        {
+            IJSObjectReference module = await GetModuleAsync(ct);
+            await module.InvokeVoidAsync("clearStore", ct, dbName, storeName);
+            _logger.LogDebug("Cleared store '{StoreName}' in '{DatabaseName}'", storeName, dbName);
+        }
+        catch (JSException ex)
+        {
+            _logger.LogError(ex, "Failed to clear store '{StoreName}' in '{DatabaseName}'", storeName, dbName);
+            throw new IndexedDbException($"Failed to clear store '{storeName}'.", dbName, storeName, ex);
+        }
+    }
 
+    // DISPOSE
     public async ValueTask DisposeAsync()
     {
         if (_disposed) return;

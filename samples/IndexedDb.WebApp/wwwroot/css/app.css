@@ -816,3 +816,71 @@ body::before {
 
 #blazor-error-ui .reload { color: white; font-weight: 600; text-decoration: underline; }
 #blazor-error-ui .dismiss { cursor: pointer; margin-left: 1rem; }
+
+/* ─── Page Tabs ─────────────────────────────────────────────────────────── */
+.page-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 0.35rem;
+    width: fit-content;
+}
+
+.tab-btn {
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: calc(var(--radius-lg) - 4px);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+}
+
+.tab-btn--active {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 2px 12px rgba(139, 92, 246, 0.35);
+}
+
+/* ─── Search box used inline (TTL tab) ──────────────────────────────────── */
+.toolbar-left input.search-box {
+    padding: 0.7rem 1rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.toolbar-left input.search-box:focus {
+    border-color: var(--border-focus);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.toolbar-left input.search-box::placeholder {
+    color: var(--text-muted);
+}
+
+/* ─── Disabled button ───────────────────────────────────────────────────── */
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
