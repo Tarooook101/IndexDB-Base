@@ -16,7 +16,7 @@ using System.Reflection;
     " Blazor applications. Provides type-safe CRUD operations with a fluent configura" +
     "tion API."))]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+abc4ae8ce37cfad143e5d535da5c8953febc663f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+880f738728bcc5e8270b1a45cd9af94aa46c69d1")]
 [assembly: System.Reflection.AssemblyProductAttribute("IndexedDb.Blazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IndexedDb.Blazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
