@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IndexedDb.WebApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+880f738728bcc5e8270b1a45cd9af94aa46c69d1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf4d54e1a02b3c9e35ebe9762c9d70bf8afcc044")]
 [assembly: System.Reflection.AssemblyProductAttribute("IndexedDb.WebApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IndexedDb.WebApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
